@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmar palabra</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* Fondo degradado profesional */
+        body {
+            background: linear-gradient(135deg, #0a0f24, #0dbfbf, #081018);
+            background-size: cover;
+            min-height: 100vh;
+            color: white;
+        }
+
+        /* Tarjeta semi-transparente */
+        .card-custom {
+            background-color: rgba(0, 0, 0, 0.4);
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        /* Animación para la palabra detectada */
+        .palabra-animada {
+            animation: aparecer 0.6s ease-out;
+            transform-origin: center;
+        }
+
+        @keyframes aparecer {
+            0% {
+                opacity: 0;
+                transform: scale(0.6);
+            }
+
+            70% {
+                opacity: 0.9;
+                transform: scale(1.05);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Botones con animación suave */
+        .btn-custom {
+            font-weight: bold;
+            padding: 10px;
+            border-radius: 8px;
+            animation: aparecer 0.6s ease-out;
+            transform-origin: center;
+        }
+
+        .btn-custom:hover {
+            opacity: 0.9;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+
+<body class="text-white">
+
+    <div class="container mt-5">
+
+        <h2 class="text-center mb-4">Nueva palabra detectada</h2>
+
+        <div class="card card-custom">
+
+            <p class="fs-5" style="color: #ffffcc;">
+                No reconozco la palabra:
+                <strong class="text-warning palabra-animada">{{ palabra }}</strong>
+            </p>
+
+            <p><p class="fs-5" style="color: #ffffcc;">
+                ¿A qué categoría pertenece?</p>
+
+            <form action="{{ url_for('guardar_palabra') }}" method="POST">
+
+                <input type="hidden" name="palabra" value="{{ palabra }}">
+
+                <button name="tipo" value="ingreso" class="btn btn-success w-100 mt-2 btn-custom">
+                    Es un Ingreso
+                </button>
+
+                <button name="tipo" value="gasto" class="btn btn-danger w-100 mt-2 btn-custom">
+                    Es un Gasto
+                </button>
+
+            </form>
+        </div>
+
+    </div>
+
+</body>
+
+</html>

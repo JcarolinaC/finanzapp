@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>finanzAPP - Panel</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- ================= SIDEBAR ================= -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                💰 <span>finanzAPP</span>
+            </div>
+
+            <nav class="menu">
+                <a href="{{ url_for('dashboard') }}" class="menu-item active">🏠 Dashboard</a>
+                <a href="{{ url_for('registros') }}" class="menu-item">🧠 Registros</a>
+                <a href="{{ url_for('reportes') }}" class="menu-item">📊 Reportes</a>
+                <a href="#" class="menu-item">⚙️ Configuración</a>
+            </nav>
+
+            <!-- ================= LOGOUT ================= -->
+            <div class="logout-box">
+                <a href="{{ url_for('logout') }}" class="logout-btn">
+                    🚪 Cerrar sesión
+                </a>
+            </div>
+        </aside>
+
+        <!-- ================= MAIN CONTENT ================= -->
+        <main class="main-content">
+
+            <!-- HEADER MÁS PRO -->
+            <h2 class="dashboard-title">💰 Panel Financiero Inteligente</h2>
+            <p class="dashboard-subtitle">
+                Bienvenido, aquí puedes gestionar ingresos, gastos y análisis en tiempo real.
+            </p>
+
+            <!-- ================= KPI CARDS ================= -->
+            <div class="kpi-grid">
+
+                <div class="kpi-card">
+                    <h4>💵 Ingresos</h4>
+                    <p>$0.00</p>
+                </div>
+
+                <div class="kpi-card">
+                    <h4>💸 Gastos</h4>
+                    <p>$0.00</p>
+                </div>
+
+                <div class="kpi-card">
+                    <h4>📊 Balance</h4>
+                    <p>$0.00</p>
+                </div>
+
+            </div>
+
+            <!-- MENSAJE CENTRAL -->
+            <div class="welcome-box">
+
+                <h3>✨ ¿Qué puedes hacer hoy?</h3>
+
+                <ul>
+                    <li>Registrar ingresos o gastos usando PLN 🧠</li>
+                    <li>Visualizar reportes automáticos 📊</li>
+                    <li>Analizar tu comportamiento financiero 📈</li>
+                </ul>
+
+                <p class="hint">
+                    💡 Tip: Mientras más datos ingreses, más precisos serán tus análisis.
+                </p>
+
+            </div>
+
+            <!-- CARDS -->
+            <div class="cards-grid">
+
+                <div class="card-finanz">
+                    <h5>🧠 Registros Inteligentes</h5>
+                    <p>Escribe textos como: “pagué 50k en comida” y el sistema lo interpreta automáticamente.</p>
+                    <a href="{{ url_for('registros') }}" class="btn-finanz">Ingresar</a>
+                </div>
+
+                <div class="card-finanz">
+                    <h5>📊 Reportes Automáticos</h5>
+                    <p>Genera gráficos de ingresos vs gastos con análisis automático del sistema.</p>
+                    <a href="{{ url_for('reportes') }}" class="btn-finanz">Ver Reportes</a>
+                </div>
+
+                <div class="card-finanz">
+                    <h5>⚙️ Configuración del sistema</h5>
+                    <p>Personaliza tu experiencia financiera (próximamente).</p>
+                    <button class="btn-finanz" disabled>Próximamente</button>
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,32 @@
+{
+    "ingreso": [
+        "pago",
+        "vendí",
+        "ingreso",
+        "entró",
+        "abono",
+        "deposito",
+        "depositó",
+        "cobré",
+        "venta",
+        "vendi",
+        "entro",
+        "compra",
+        "carrera"
+    ],
+    "gasto": [
+        "compré",
+        "gasto",
+        "pagos",
+        "pagué",
+        "salida",
+        "retiro",
+        "costó",
+        "factura",
+        "debo",
+        "compras",
+        "compre",
+        "tomates",
+        "egreso"
+    ]
+}

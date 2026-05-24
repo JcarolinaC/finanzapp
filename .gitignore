@@ -1,0 +1,78 @@
+# =========================
+# finanzAPP - FRONTEND
+# =========================
+
+# Dependencias (si usas npm en el frontend)
+node_modules/
+
+# =========================
+# Variables de entorno (API keys, URLs backend)
+# =========================
+.env
+.env.local
+.env.development
+.env.production
+
+# =========================
+# Build / exportaciones (si en algún momento generas versión final)
+# =========================
+dist/
+build/
+out/
+
+# =========================
+# Logs
+# =========================
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# =========================
+# Sistema operativo
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# Editores / IDE
+# =========================
+.vscode/
+.idea/
+*.swp
+
+# =========================
+# Cache del navegador o herramientas frontend
+# =========================
+.cache/
+.parcel-cache/
+.eslintcache
+
+# =========================
+# Testing / reportes (si aplicas pruebas)
+# =========================
+coverage/
+
+# =========================
+# Archivos temporales del proyecto
+# =========================
+*.tmp
+*.bak
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Env
+.env
+
+# Node
+node_modules/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

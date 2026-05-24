@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>finanzAPP - Login</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            overflow: hidden;
+            background: radial-gradient(circle at top, #0a0f24, #050814);
+            color: white;
+        }
+
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 0;
+        }
+
+        .login-card {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 440px;
+            padding: 30px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(22px);
+            border: 1px solid rgba(0, 229, 255, 0.2);
+            box-shadow: 0 0 25px rgba(0, 229, 255, 0.15),
+                inset 0 0 10px rgba(255, 255, 255, 0.04);
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+
+        .logo img {
+            height: 80px;
+            filter: drop-shadow(0 0 10px rgba(0, 229, 255, 0.4));
+        }
+
+        .title {
+            text-align: center;
+            font-size: 26px;
+            font-weight: bold;
+            color: #00e5ff;
+        }
+
+        .description {
+            text-align: center;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        .form-control {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: white;
+        }
+
+        .form-control:focus {
+            border-color: #00e5ff;
+            box-shadow: 0 0 12px rgba(0, 229, 255, 0.3);
+            color: white;
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 10px;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #0dbfbf, #00e5ff);
+            color: black;
+            transition: 0.3s;
+        }
+
+        .btn-login:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 18px rgba(0, 229, 255, 0.4);
+        }
+
+        .btn-demo {
+            width: 100%;
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: transparent;
+            color: white;
+            transition: 0.3s;
+        }
+
+        .btn-demo:hover {
+            background: rgba(0, 229, 255, 0.1);
+            border-color: #00e5ff;
+        }
+
+        .link-soft {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .link-soft:hover {
+            color: #00e5ff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <canvas id="particles"></canvas>
+
+    <div class="d-flex justify-content-center align-items-center vh-100">
+
+        <div class="login-card">
+
+            <div class="logo">
+                <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo">
+            </div>
+
+            <div class="title">finanzAPP</div>
+
+            <div class="description">
+                Registra ingresos y gastos con lenguaje natural 🧠<br>
+                Analiza tu dinero en tiempo real 📊<br>
+                Toma mejores decisiones financieras 💡
+            </div>
+
+            {% if error %}
+            <div class="alert alert-danger text-center">
+                {{ error }}
+            </div>
+            {% endif %}
+
+            <!-- FORMULARIO LOGIN -->
+            <form action="{{ url_for('login') }}" method="POST">
+
+                <input type="email" class="form-control mb-3" name="email" placeholder="Correo" required>
+                <input type="password" class="form-control mb-3" name="password" placeholder="Contraseña" required>
+
+                <button type="submit" class="btn-login">Ingresar</button>
+            </form>
+
+            <!-- MODO DEMO SIN FORM — REDIRECCIÓN A /demo -->
+            <button id="demoBtn" class="btn-demo" type="button">
+                🚀 Entrar modo demo
+            </button>
+
+            <a href="{{ url_for('crearusuario') }}" class="link-soft">
+                ¿No tienes cuenta? Créala aquí
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- ANIMACIÓN DE PARTÍCULAS -->
+    <script>
+        const canvas = document.getElementById("particles");
+        const ctx = canvas.getContext("2d");
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particles = [];
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.vx = (Math.random() - 0.5) * 0.6;
+                this.vy = (Math.random() - 0.5) * 0.6;
+            }
+
+            move() {
+                this.x += this.vx;
+                this.y += this.vy;
+
+                if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+            }
+
+            draw() {
+                ctx.fillStyle = "rgba(0,229,255,0.7)";
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, 2, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function connect() {
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i; j < particles.length; j++) {
+                    let dx = particles[i].x - particles[j].x;
+                    let dy = particles[i].y - particles[j].y;
+                    let dist = Math.sqrt(dx * dx + dy * dy);
+
+                    if (dist < 120) {
+                        ctx.strokeStyle = "rgba(0,229,255,0.12)";
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function init() {
+            for (let i = 0; i < 65; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            particles.forEach(p => {
+                p.move();
+                p.draw();
+            });
+
+            connect();
+
+            requestAnimationFrame(animate);
+        }
+
+        init();
+        animate();
+
+        window.addEventListener("resize", () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        // 🔥 BOTÓN MODO DEMO
+        document.getElementById("demoBtn")?.addEventListener("click", () => {
+            window.location.href = "/demo";
+        });
+
+
+        document.querySelector("form")?.addEventListener("submit", () => {
+            setTimeout(() => {
+                document.querySelector("input[name='email']").value = "";
+                document.querySelector("input[name='password']").value = "";
+            }, 100);
+        });
+
+    </script>
+
+</body>
+
+</html>

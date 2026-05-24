@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reportes - FinanzApp</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- ================= SIDEBAR ================= -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                💰 <span>finanzAPP</span>
+            </div>
+
+            <nav class="menu">
+                <a href="{{ url_for('dashboard') }}" class="menu-item">🏠 Dashboard</a>
+                <a href="{{ url_for('registros') }}" class="menu-item">🧠 Registros</a>
+                <a href="{{ url_for('reportes') }}" class="menu-item active">📊 Reportes</a>
+            </nav>
+
+            <div class="logout-box">
+                <a href="{{ url_for('home') }}" class="logout-btn">
+                    🚪 Cerrar sesión
+                </a>
+            </div>
+
+        </aside>
+
+        <!-- ================= MAIN ================= -->
+        <main class="main-content">
+
+            <!-- HEADER -->
+            <div class="reportes-header">
+                <h2>📊 Reportes Financieros Inteligentes</h2>
+                <p>Analiza ingresos, gastos y comportamiento financiero</p>
+            </div>
+
+            <!-- FORM -->
+            <section class="reportes-card">
+
+                <h3>📅 Generar nuevo reporte</h3>
+
+                <form action="{{ url_for('reportes') }}" method="POST">
+
+                    <label>Fecha inicio</label>
+                    <input type="date" name="inicio" required>
+
+                    <label>Fecha fin</label>
+                    <input type="date" name="fin" required>
+
+                    <button type="submit" class="btn-reportes">
+                        ⚡ Generar análisis
+                    </button>
+
+                </form>
+
+            </section>
+
+            <!-- RESUMEN -->
+            {% if reporte %}
+            <section class="reportes-card">
+
+                <h3>📈 Resumen financiero</h3>
+
+                <div class="resumen-grid">
+
+                    <div class="resumen-card ingreso">
+                        <h4>Ingresos</h4>
+                        <p class="count" data-value="{{ reporte.ingresos }}">0</p>
+                    </div>
+
+                    <div class="resumen-card gasto">
+                        <h4>Gastos</h4>
+                        <p class="count" data-value="{{ reporte.gastos }}">0</p>
+                    </div>
+
+                    <div class="resumen-card balance">
+                        <h4>Balance</h4>
+                        <p class="count" data-value="{{ reporte.balance }}">0</p>
+                    </div>
+
+                </div>
+
+                <!-- INSIGHT -->
+                <div class="insight-box">
+                    <h4>🧠 Análisis inteligente</h4>
+                    <p class="insight-text">{{ reporte.analisis }}</p>
+
+                    <div class="insight-badge">
+                        IA Financiera activa 🤖
+                    </div>
+                </div>
+
+            </section>
+            {% endif %}
+
+            <!-- GRÁFICO -->
+            <section class="reportes-card">
+
+                <h3>📊 Comparación visual</h3>
+
+                <div class="chart-container">
+                    <canvas id="barChart"></canvas>
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- ================= DATA JSON DESDE FLASK ================= -->
+    <script id="graf-data" type="application/json">
+    {{ graf_data | tojson }}
+</script>
+
+    <!-- ================= CHART ================= -->
+    <script>
+        const grafData = JSON.parse(document.getElementById("graf-data").textContent);
+
+        const ctx = document.getElementById("barChart");
+
+        new Chart(ctx, {
+            type: "bar",
+            data: {
+                labels: grafData.labels,
+                datasets: [{
+                    label: "Movimientos financieros",
+                    data: grafData.values,
+                    backgroundColor: [
+                        "rgba(0, 229, 255, 0.5)",
+                        "rgba(255, 60, 110, 0.5)"
+                    ],
+                    borderColor: [
+                        "rgba(0, 229, 255, 1)",
+                        "rgba(255, 60, 110, 1)"
+                    ],
+                    borderWidth: 2,
+                    borderRadius: 12
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        labels: { color: "white" }
+                    }
+                },
+                scales: {
+                    y: {
+                        ticks: { color: "white" },
+                        grid: { color: "rgba(255,255,255,0.1)" }
+                    },
+                    x: {
+                        ticks: { color: "white" },
+                        grid: { display: false }
+                    }
+                }
+            }
+        });
+    </script>
+
+    <!-- ================= ANIMACIÓN CONTADORES ================= -->
+    <script>
+        function animateCount(el, target) {
+            let current = 0;
+            let stepTime = 20;
+            let increment = target / 60;
+
+            let timer = setInterval(() => {
+                current += increment;
+
+                if (current >= target) {
+                    el.innerText = Number(target).toLocaleString();
+                    clearInterval(timer);
+                } else {
+                    el.innerText = Math.floor(current).toLocaleString();
+                }
+            }, stepTime);
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            document.querySelectorAll(".count").forEach(el => {
+                let value = parseFloat(el.getAttribute("data-value")) || 0;
+                animateCount(el, value);
+            });
+        });
+    </script>
+
+</body>
+
+</html>

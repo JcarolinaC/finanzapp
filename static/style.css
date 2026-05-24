@@ -1,0 +1,843 @@
+/* =====================================================
+   🎨 TEMA GENERAL FINANZAPP
+===================================================== */
+
+:root {
+  --bg: #0f172a;
+  --card: #111827;
+  --primary: #0ea5e9;
+  --accent: #00e5ff;
+  --text: #e5e7eb;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* =====================================================
+   📐 LAYOUT GENERAL
+===================================================== */
+
+.app-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* =====================================================
+   📌 SIDEBAR
+===================================================== */
+
+.sidebar {
+  width: 240px;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  background: #0b1220;
+  border-right: 1px solid rgba(0, 255, 255, 0.15);
+
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: var(--accent);
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.menu-item {
+  color: #cbd5e1;
+  text-decoration: none;
+  padding: 12px;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+}
+
+.menu-item:hover {
+  transform: translateX(5px);
+  background: rgba(14, 165, 233, 0.15);
+  background: #111827;
+}
+
+.menu-item.active {
+  background: var(--primary);
+  color: white;
+}
+
+.user-box {
+  margin-top: auto;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #94a3b8;
+}
+
+/* =====================================================
+   📄 CONTENIDO PRINCIPAL
+===================================================== */
+
+.main-content {
+  margin-left: 240px;
+  padding: 30px;
+}
+
+/* Título principal */
+.title {
+  font-size: 1.8rem;
+  color: var(--accent);
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* =====================================================
+   🧊 CARDS GLASS
+===================================================== */
+
+.card-glass {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(0, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.card-finanz {
+  background: var(--card);
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
+  transition: 0.3s;
+  transition: all 0.25s ease;
+  will-change: transform;
+}
+
+.card-finanz:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 25px rgba(0, 229, 255, 0.2);
+  transform: translateY(-6px) scale(1.02);
+}
+
+/* CENTRAR CARDS PERFECTO */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  justify-content: center;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dashboard-title {
+  font-size: 2rem;
+  color: var(--accent);
+  text-align: center;
+  margin-bottom: 5px;
+}
+
+.dashboard-subtitle {
+  text-align: center;
+  color: #94a3b8;
+  margin-bottom: 30px;
+}
+
+
+/* =====================================================
+   ✏️ FORMULARIO
+===================================================== */
+
+label {
+  display: block;
+  margin-bottom: 10px;
+  color: #cbd5e1;
+}
+
+.input-glass {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(0, 255, 255, 0.25);
+  color: white;
+  border-radius: 10px;
+  padding: 12px;
+  outline: none;
+  resize: none;
+}
+
+/* =====================================================
+   🚀 BOTÓN NEÓN
+===================================================== */
+
+.btn-neon {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  color: black;
+  font-weight: bold;
+
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-finanz {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 10px;
+  width: 100%;
+  text-align: center;
+  display: inline-block;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.btn-finanz:hover {
+  background: var(--accent);
+  color: black;
+}
+
+.btn-finanz:active {
+  transform: scale(0.96);
+}
+
+
+/* =====================================================
+   🏷️ TAGS (RESULTADO NLP)
+===================================================== */
+
+.tags {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.tag {
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 0.9rem;
+  animation: fadeIn 0.4s ease;
+}
+
+/* tipos */
+.ingreso {
+  background: #22c55e;
+}
+
+.gasto {
+  background: #ef4444;
+}
+
+.neutral {
+  background: var(--primary);
+}
+
+/* =====================================================
+   🎬 ANIMACIÓN
+===================================================== */
+.sidebar {
+  animation: slideLeft 0.5s ease-out;
+}
+
+@keyframes slideLeft {
+  from {
+    transform: translateX(-20px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.main-content {
+  animation: fadeUp 0.6s ease-out;
+}
+
+/* =========================
+   REPORTES (GLASS LIMPIO)
+========================= */
+
+.contenedor-reportes {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+.card-dark {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  padding: 25px;
+  margin-bottom: 20px;
+
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+/* =========================
+   BOTÓN TEAL (UN SOLO ESTILO)
+========================= */
+
+.btn-teal {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-teal:hover {
+  background: var(--accent);
+  color: black;
+}
+
+/* =========================
+   TABLAS
+========================= */
+
+.tabla-dark {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabla-dark th {
+  background: var(--primary);
+  color: black;
+  padding: 10px;
+}
+
+.tabla-dark td {
+  padding: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* =========================
+   GRÁFICO
+========================= */
+
+.chart-container {
+  height: 350px;
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 15px;
+  border: 1px solid rgba(0, 255, 255, 0.15);
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.kpi-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(0, 255, 255, 0.15);
+  border-radius: 15px;
+  padding: 15px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  transition: 0.3s;
+}
+
+.kpi-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+}
+
+.kpi-card h4 {
+  color: var(--accent);
+  margin-bottom: 5px;
+}
+
+.kpi-card p {
+  font-size: 1.4rem;
+  font-weight: bold;
+}
+
+.welcome-box {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 20px;
+  border-radius: 15px;
+  margin-bottom: 25px;
+}
+
+.welcome-box h3 {
+  color: var(--accent);
+}
+
+.welcome-box ul {
+  margin-top: 10px;
+  padding-left: 20px;
+}
+
+.hint {
+  margin-top: 10px;
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  scroll-behavior: smooth;
+}
+
+/* =========================
+   HEADER REGISTRO
+========================= */
+
+.registro-header {
+  text-align: center;
+  margin-bottom: 25px;
+  animation: fadeUp 0.5s ease;
+}
+
+.registro-header h2 {
+  color: var(--accent);
+  margin-bottom: 5px;
+}
+
+.registro-header p {
+  color: #94a3b8;
+  font-size: 0.95rem;
+}
+
+/* =========================
+   CARD PRINCIPAL
+========================= */
+
+.registro-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(0, 255, 255, 0.15);
+  border-radius: 18px;
+  padding: 25px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+  margin-bottom: 20px;
+}
+
+/* =========================
+   INPUT MÁS MODERNO
+========================= */
+
+.registro-input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(0, 255, 255, 0.25);
+  border-radius: 12px;
+  padding: 14px;
+  color: white;
+  outline: none;
+  resize: none;
+  transition: 0.3s;
+}
+
+.registro-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
+}
+
+/* =========================
+   BOTÓN PRINCIPAL
+========================= */
+
+.btn-registro {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  color: black;
+  font-weight: bold;
+
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-registro:hover {
+  transform: scale(1.03);
+}
+
+.btn-registro:active {
+  transform: scale(0.97);
+}
+
+/* =========================
+   MENSAJE
+========================= */
+
+.registro-msg {
+  background: rgba(255, 255, 255, 0.06);
+  border-left: 4px solid var(--primary);
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  animation: fadeUp 0.4s ease;
+}
+
+/* =========================
+   RESULTADO
+========================= */
+
+.resultado-card {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(0, 255, 255, 0.15);
+  border-radius: 18px;
+  padding: 20px;
+  animation: fadeUp 0.5s ease;
+}
+
+.gif-result {
+  width: 90px;
+  margin-bottom: 10px;
+}
+
+.resultado-card h4 {
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.hint {
+  margin-top: 10px;
+  font-size: 0.85rem;
+  color: #94a3b8;
+}
+
+/* =========================
+   ANIMACIÓN GLOBAL
+========================= */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   HEADER REPORTES
+========================= */
+
+.reportes-header {
+  text-align: center;
+  margin-bottom: 25px;
+  animation: fadeUp 0.5s ease;
+}
+
+.reportes-header h2 {
+  color: var(--accent);
+}
+
+.reportes-header p {
+  color: #94a3b8;
+}
+
+/* =========================
+   CARD GENERAL
+========================= */
+
+.reportes-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(0, 255, 255, 0.15);
+  border-radius: 18px;
+  padding: 20px;
+  margin-bottom: 20px;
+  backdrop-filter: blur(12px);
+  animation: fadeUp 0.5s ease;
+}
+
+/* =========================
+   FORMULARIO
+========================= */
+
+.reportes-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.input-group label {
+  font-size: 0.9rem;
+  color: #cbd5e1;
+  margin-bottom: 5px;
+}
+
+.input-group input {
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+}
+
+/* =========================
+   BOTÓN REPORTES
+========================= */
+
+.btn-reportes {
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  border: none;
+  padding: 12px;
+  border-radius: 12px;
+  font-weight: bold;
+  color: black;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-reportes:hover {
+  transform: scale(1.03);
+}
+
+.btn-reportes:active {
+  transform: scale(0.97);
+}
+
+/* =========================
+   RESUMEN KPIs
+========================= */
+
+.resumen-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.resumen-card {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 15px;
+  padding: 15px;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: 0.3s;
+}
+
+.resumen-card:hover {
+  transform: translateY(-5px);
+}
+
+.resumen-card h4 {
+  color: #cbd5e1;
+}
+
+.resumen-card p {
+  font-size: 1.4rem;
+  font-weight: bold;
+}
+
+.resumen-card.ingreso p {
+  color: #22c55e;
+}
+
+.resumen-card.gasto p {
+  color: #ef4444;
+}
+
+.resumen-card.balance p {
+  color: var(--accent);
+}
+
+/* =========================
+   INSIGHT IA
+========================= */
+
+.insight-box {
+    margin-top: 15px;
+    padding: 18px;
+    border-radius: 15px;
+
+    background: rgba(0, 255, 255, 0.08);
+    border: 1px solid rgba(0, 255, 255, 0.25);
+
+    backdrop-filter: blur(10px);
+    animation: fadeUp 0.5s ease;
+}
+
+.insight-box h4 {
+    color: var(--accent);
+    margin-bottom: 8px;
+}
+
+.insight-text {
+    font-size: 0.95rem;
+    color: #e5e7eb;
+    line-height: 1.5;
+}
+
+/* Badge tipo IA */
+.insight-badge {
+    margin-top: 10px;
+    display: inline-block;
+    padding: 5px 10px;
+
+    font-size: 0.75rem;
+    border-radius: 20px;
+
+    background: rgba(0, 229, 255, 0.2);
+    color: #00e5ff;
+
+    animation: pulse 1.8s infinite;
+}
+
+/* animación suave tipo app */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+.resumen-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    width: 100%;
+}
+
+/* tarjetas más compactas */
+.resumen-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(0,255,255,0.15);
+    border-radius: 15px;
+    padding: 18px;
+
+    text-align: center;
+
+    /* clave para que no se estiren raro */
+    min-height: 90px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    transition: 0.3s;
+}
+
+.resumen-card:hover {
+    transform: translateY(-4px);
+}
+
+/* títulos */
+.resumen-card h4 {
+    font-size: 0.9rem;
+    color: #cbd5e1;
+    margin-bottom: 5px;
+}
+
+/* valores */
+.resumen-card p {
+    font-size: 1.3rem;
+    font-weight: bold;
+    margin: 0;
+}
+
+/* colores fintech */
+.resumen-card.ingreso p {
+    color: #22c55e;
+}
+
+.resumen-card.gasto p {
+    color: #ef4444;
+}
+
+.resumen-card.balance p {
+    color: #00e5ff;
+}
+
+.logout-box {
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.logout-btn {
+    display: block;
+    text-align: center;
+    padding: 10px;
+    border-radius: 10px;
+    background: rgba(255, 60, 110, 0.15);
+    color: #ff4d6d;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.logout-btn:hover {
+    background: rgba(255, 60, 110, 0.3);
+    transform: scale(1.03);
+}

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>finanzAPP - Registros</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                💰 <span>finanzAPP</span>
+            </div>
+
+            <nav class="menu">
+                <a href="{{ url_for('dashboard') }}" class="menu-item">🏠 Dashboard</a>
+                <a href="{{ url_for('registros') }}" class="menu-item active">🧠 Registros</a>
+                <a href="{{ url_for('reportes') }}" class="menu-item">📊 Reportes</a>
+            </nav>
+
+            <div class="logout-box">
+                <a href="{{ url_for('logout') }}" class="logout-btn">🚪 Cerrar sesión</a>
+            </div>
+
+        </aside>
+
+        <!-- MAIN -->
+        <main class="main-content">
+
+            <div class="registro-header">
+                <h2>🧠 Registro Inteligente</h2>
+                <p>Escribe: "gasté 20k en comida" o "recibí 500k salario"</p>
+            </div>
+
+            <!-- 🔥 FORM CORRECTO -->
+            <section class="registro-card">
+
+                <form id="registroForm">
+
+                    <label>✍️ Describe tu movimiento financiero</label>
+
+                    <textarea name="texto" id="texto" class="registro-input" rows="4"
+                        placeholder="Ej: pagué 30k en transporte" required></textarea>
+
+                    <button class="btn-registro" type="submit">
+                        ⚡ Analizar Movimiento
+                    </button>
+
+                </form>
+
+            </section>
+
+            <!-- MENSAJE -->
+            {% if mensaje %}
+            <div class="registro-msg">
+                {{ mensaje }}
+            </div>
+            {% endif %}
+
+        </main>
+
+    </div>
+
+    <!-- JS -->
+    <script src="{{ url_for('static', filename='js/api.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/registro.js') }}"></script>
+
+</body>
+
+</html>
