@@ -180,8 +180,12 @@ def reportes():
     }
 
     return render_template("reportes.html",
-                           reporte=reporte,
-                           graf_data=graf_data)
+    reporte=reporte,
+    graf_data=graf_data)
+
+@app.route("/demo")
+def demo():
+    return render_template("demo.html")
 
 # =========================
 # MAIN

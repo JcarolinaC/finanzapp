@@ -136,7 +136,7 @@ Fecha aproximada
 
 🎉 Autor
 
- Proyecto universitario FinanzApp (2025)
+Proyecto universitario FinanzApp (2025)
 
- Ismael Carvajal ID Banner 100146869 Ingienieria de Datos
- Carolina Ceballos ID Banner 100210074 Ingenieria de Software
+Ismael Carvajal ID Banner 100146869 Ingienieria de Datos
+Carolina Ceballos ID Banner 100210074 Ingenieria de Software
