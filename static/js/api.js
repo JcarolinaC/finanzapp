@@ -1,113 +1,155 @@
-// ===============================
+
+// ======================================
 // FINANZAPP - API.JS
-// Puente FRONT ↔ BACKEND (Flask)
-// ===============================
+// Comunicación FRONTEND ↔ BACKEND
+// ======================================
 
-const API_URL = ""; // mismo servidor Flask
+const API_BACKEND_URL = "http://localhost:3000/api";
 
-// ===============================
-// 🔐 LOGIN (opcional AJAX futuro)
-// ===============================
+// ======================================
+// FUNCIÓN GENERAL PARA CONSUMIR LA API
+// ======================================
+
+async function solicitarAPI(endpoint, opciones = {}) {
+    const token = sessionStorage.getItem("token");
+
+    const headers = {
+        "Content-Type": "application/json",
+        ...opciones.headers
+    };
+
+    if (token) {
+        headers.Authorization = `Bearer ${token}`;
+    }
+
+    const response = await fetch(
+        `${API_BACKEND_URL}${endpoint}`,
+        {
+            ...opciones,
+            headers
+        }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(
+            data.error || "Error al comunicarse con el servidor"
+        );
+    }
+
+    return data;
+}
+
+// ======================================
+// AUTENTICACIÓN
+// ======================================
+
 async function loginUser(email, password) {
-    try {
-        const response = await fetch(`${API_URL}/login`, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/x-www-form-urlencoded",
-                "X-Requested-With": "XMLHttpRequest"
-            },
-            body: new URLSearchParams({
-                email,
-                password
-            })
-        });
+    const data = await solicitarAPI("/auth/login", {
+        method: "POST",
+        body: JSON.stringify({ email, password })
+    });
 
-        return response;
-    } catch (error) {
-        console.error("Error en login:", error);
-    }
+    sessionStorage.setItem("token", data.token);
+    sessionStorage.setItem("usuario", JSON.stringify(data.usuario));
+
+    return data;
 }
 
-// ===============================
-// 🧠 REGISTROS (NLP)
-// ===============================
-async function enviarRegistro(texto) {
-    try {
-        const response = await fetch(`${API_URL}/registros`, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/x-www-form-urlencoded",
-                "X-Requested-With": "XMLHttpRequest"
-            },
-            body: new URLSearchParams({
-                texto: texto
-            })
-        });
-
-        const data = await response.json();
-        return data;
-
-    } catch (error) {
-        console.error("Error en registros:", error);
-        return {
-            mensaje: "Error de conexión con el servidor",
-            resultado: [],
-            categoria: null
-        };
-    }
+async function registrarUsuario(nombre, email, password) {
+    return await solicitarAPI("/auth/registro", {
+        method: "POST",
+        body: JSON.stringify({ nombre, email, password })
+    });
 }
 
-// ===============================
-// 📊 REPORTES (futuro AJAX)
-// ===============================
-async function obtenerReporte(inicio, fin) {
-    try {
-        const response = await fetch(`${API_URL}/reportes`, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/x-www-form-urlencoded",
-                "X-Requested-With": "XMLHttpRequest"
-            },
-            body: new URLSearchParams({
-                inicio,
-                fin
-            })
-        });
-
-        const data = await response.json();
-        return data;
-
-    } catch (error) {
-        console.error("Error en reportes:", error);
-    }
+function cerrarSesion() {
+    sessionStorage.removeItem("token");
+    sessionStorage.removeItem("usuario");
 }
 
-// ===============================
-// 📈 DASHBOARD (KPIs futuros)
-// ===============================
-async function obtenerDashboard() {
-    try {
-        const response = await fetch(`${API_URL}/dashboard-data`, {
-            method: "GET",
-            headers: {
-                "X-Requested-With": "XMLHttpRequest"
-            }
-        });
-
-        const data = await response.json();
-        return data;
-
-    } catch (error) {
-        console.error("Error dashboard:", error);
-    }
+function obtenerUsuarioActual() {
+    const usuario = sessionStorage.getItem("usuario");
+    return usuario ? JSON.parse(usuario) : null;
 }
 
-// ===============================
-// 🔒 EXPORT GLOBAL (IMPORTANTE)
-// ===============================
+// ======================================
+// TRANSACCIONES
+// ======================================
+
+async function crearTransaccion(datos) {
+    return await solicitarAPI("/transacciones", {
+        method: "POST",
+        body: JSON.stringify(datos)
+    });
+}
+
+async function obtenerTransacciones() {
+    return await solicitarAPI("/transacciones", {
+        method: "GET"
+    });
+}
+
+async function obtenerTransaccion(id) {
+    return await solicitarAPI(`/transacciones/${id}`, {
+        method: "GET"
+    });
+}
+
+async function actualizarTransaccion(id, datos) {
+    return await solicitarAPI(`/transacciones/${id}`, {
+        method: "PUT",
+        body: JSON.stringify(datos)
+    });
+}
+
+async function eliminarTransaccion(id) {
+    return await solicitarAPI(`/transacciones/${id}`, {
+        method: "DELETE"
+    });
+}
+
+async function obtenerBalance() {
+    return await solicitarAPI("/transacciones/balance", {
+        method: "GET"
+    });
+}
+
+// ======================================
+// CONFIGURACIÓN
+// ======================================
+
+async function obtenerConfiguracion() {
+    return await solicitarAPI("/configuracion", {
+        method: "GET"
+    });
+}
+
+async function guardarConfiguracion(datos) {
+    return await solicitarAPI("/configuracion", {
+        method: "PUT",
+        body: JSON.stringify(datos)
+    });
+}
+
+// ======================================
+// API GLOBAL
+// ======================================
+
 window.api = {
     loginUser,
-    enviarRegistro,
-    obtenerReporte,
-    obtenerDashboard
+    registrarUsuario,
+    cerrarSesion,
+    obtenerUsuarioActual,
+
+    crearTransaccion,
+    obtenerTransacciones,
+    obtenerTransaccion,
+    actualizarTransaccion,
+    eliminarTransaccion,
+    obtenerBalance,
+
+    obtenerConfiguracion,
+    guardarConfiguracion
 };

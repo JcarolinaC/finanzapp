@@ -127,7 +127,7 @@
             </form>
 
             <div class="text-center mt-3">
-                <a href="{{ url_for('login') }}" class="link-soft">¿Ya tienes cuenta? Inicia sesión</a>
+                <a href="/">¿Ya tienes cuenta? Inicia sesión</a>
             </div>
 
         </div>
@@ -151,7 +151,8 @@
             }
         }
     </script>
-
+    <script src="{{ url_for('static', filename='js/api.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/auth.js') }}"></script>
 </body>
 
 </html>

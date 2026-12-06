@@ -841,3 +841,174 @@ body {
     background: rgba(255, 60, 110, 0.3);
     transform: scale(1.03);
 }
+
+
+/* =====================================================
+   🌞 SISTEMA DE TEMAS FINANZAPP
+===================================================== */
+
+/* TEMA OSCURO */
+:root,
+html[data-tema="oscuro"],
+body[data-tema="oscuro"] {
+    --bg: #0f172a;
+    --sidebar-bg: #0b1220;
+    --card: #111827;
+    --primary: #0ea5e9;
+    --accent: #00e5ff;
+    --text: #e5e7eb;
+    --muted: #94a3b8;
+    --label: #cbd5e1;
+    --border: rgba(0, 255, 255, 0.15);
+    --surface: rgba(255, 255, 255, 0.06);
+    --input-bg: rgba(255, 255, 255, 0.08);
+    --shadow: rgba(0, 0, 0, 0.35);
+}
+
+/* TEMA CLARO */
+html[data-tema="claro"],
+body[data-tema="claro"] {
+    --bg: #f1f5f9;
+    --sidebar-bg: #ffffff;
+    --card: #ffffff;
+    --primary: #0284c7;
+    --accent: #0369a1;
+    --text: #1e293b;
+    --muted: #64748b;
+    --label: #334155;
+    --border: rgba(2, 132, 199, 0.20);
+    --surface: rgba(255, 255, 255, 0.85);
+    --input-bg: #ffffff;
+    --shadow: rgba(15, 23, 42, 0.10);
+}
+
+/* FONDO Y TEXTO GENERAL */
+body[data-tema="claro"] {
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* MENÚ LATERAL */
+body[data-tema="claro"] .sidebar {
+    background: var(--sidebar-bg);
+    border-right: 1px solid var(--border);
+}
+
+body[data-tema="claro"] .menu-item {
+    color: var(--label);
+}
+
+body[data-tema="claro"] .menu-item:hover {
+    background: #e0f2fe;
+    color: #0369a1;
+}
+
+body[data-tema="claro"] .menu-item.active {
+    background: var(--primary);
+    color: white;
+}
+
+/* CONTENIDO */
+body[data-tema="claro"] .main-content {
+    color: var(--text);
+}
+
+body[data-tema="claro"] .dashboard-subtitle,
+body[data-tema="claro"] .hint,
+body[data-tema="claro"] .registro-header p,
+body[data-tema="claro"] .reportes-header p {
+    color: var(--muted);
+}
+
+/* TARJETAS */
+body[data-tema="claro"] .card-finanz,
+body[data-tema="claro"] .kpi-card,
+body[data-tema="claro"] .welcome-box,
+body[data-tema="claro"] .card-glass,
+body[data-tema="claro"] .card-dark,
+body[data-tema="claro"] .registro-card,
+body[data-tema="claro"] .resultado-card,
+body[data-tema="claro"] .reportes-card,
+body[data-tema="claro"] .resumen-card {
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    box-shadow: 0 5px 18px var(--shadow);
+}
+
+/* TÍTULOS */
+body[data-tema="claro"] .dashboard-title,
+body[data-tema="claro"] .title,
+body[data-tema="claro"] .registro-header h2,
+body[data-tema="claro"] .reportes-header h2,
+body[data-tema="claro"] .welcome-box h3,
+body[data-tema="claro"] .kpi-card h4,
+body[data-tema="claro"] .resultado-card h4 {
+    color: var(--accent);
+}
+
+/* FORMULARIOS */
+body[data-tema="claro"] label,
+body[data-tema="claro"] .input-group label,
+body[data-tema="claro"] .resumen-card h4 {
+    color: var(--label);
+}
+
+body[data-tema="claro"] input,
+body[data-tema="claro"] select,
+body[data-tema="claro"] textarea,
+body[data-tema="claro"] .input-glass,
+body[data-tema="claro"] .registro-input,
+body[data-tema="claro"] .input-group input {
+    background: var(--input-bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+body[data-tema="claro"] input::placeholder,
+body[data-tema="claro"] textarea::placeholder {
+    color: var(--muted);
+}
+
+body[data-tema="claro"] select option {
+    background: white;
+    color: #1e293b;
+}
+
+/* TABLAS Y GRÁFICOS */
+body[data-tema="claro"] .tabla-dark td {
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
+}
+
+body[data-tema="claro"] .chart-container {
+    background: var(--card);
+    border-color: var(--border);
+}
+
+/* MENSAJES Y ANÁLISIS */
+body[data-tema="claro"] .insight-box,
+body[data-tema="claro"] .registro-msg {
+    background: #e0f2fe;
+    color: #1e293b;
+    border-color: var(--border);
+}
+
+body[data-tema="claro"] .insight-text {
+    color: #334155;
+}
+
+body[data-tema="claro"] .insight-badge {
+    background: #bae6fd;
+    color: #075985;
+}
+
+/* CERRAR SESIÓN */
+body[data-tema="claro"] .logout-box {
+    border-top-color: var(--border);
+}
+
+/* TRANSICIÓN */
+body {
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
