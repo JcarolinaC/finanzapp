@@ -1,0 +1,102 @@
+
+{
+    "gasto": {
+        "Alimentación": [
+            "alimentación",
+            "alimentacion",
+            "comida",
+            "almuerzo",
+            "desayuno",
+            "cena",
+            "mercado",
+            "supermercado",
+            "restaurante",
+            "frutas",
+            "verduras"
+        ],
+        "Transporte": [
+            "transporte",
+            "gasolina",
+            "combustible",
+            "taxi",
+            "bus",
+            "pasaje",
+            "parqueadero",
+            "peaje"
+        ],
+        "Vivienda": [
+            "arriendo",
+            "alquiler",
+            "vivienda",
+            "servicios",
+            "agua",
+            "electricidad",
+            "gas"
+        ],
+        "Salud": [
+            "salud",
+            "medicina",
+            "medicamento",
+            "consulta",
+            "médico",
+            "medico",
+            "hospital",
+            "farmacia"
+        ],
+        "Educación": [
+            "educación",
+            "educacion",
+            "universidad",
+            "colegio",
+            "matrícula",
+            "matricula",
+            "libros"
+        ],
+        "Mascotas": [
+            "mascota",
+            "mascotas",
+            "perro",
+            "gato",
+            "concentrado",
+            "veterinario"
+        ],
+        "Entretenimiento": [
+            "cine",
+            "viaje",
+            "recreación",
+            "recreacion",
+            "entretenimiento",
+            "juegos"
+        ]
+    },
+    "ingreso": {
+        "Salario": [
+            "salario",
+            "sueldo",
+            "nómina",
+            "nomina",
+            "quincena"
+        ],
+        "Ventas": [
+            "venta",
+            "vendí",
+            "vendi",
+            "vendimos",
+            "cliente",
+            "producto"
+        ],
+        "Negocio": [
+            "negocio",
+            "emprendimiento",
+            "ganancia",
+            "utilidad"
+        ],
+        "Otros ingresos": [
+            "bonificación",
+            "bonificacion",
+            "comisión",
+            "comision",
+            "intereses"
+        ]
+    }
+}

@@ -1,4 +1,5 @@
-from flask import Flask, render_template, request, redirect, url_for, session
+
+from flask import Flask, render_template, request, redirect, url_for, session, jsonify
 import json
 import os
 import re
@@ -13,13 +14,14 @@ app.secret_key = "finanzapp_secret_key"
 client = MongoClient("mongodb://localhost:27017/")
 db = client["finanzapp"]
 
-usuarios_db = db["usuarios"]  # colección clara
+usuarios_db = db["usuarios"]
 
 # =========================
 # JSON FILES
 # =========================
 RUTA_PALABRAS = "data/palabras.json"
 RUTA_TRANSACCIONES = "data/transacciones.json"
+RUTA_CATEGORIAS = "data/categorias.json"
 
 
 # =========================
@@ -28,6 +30,7 @@ RUTA_TRANSACCIONES = "data/transacciones.json"
 def cargar_json(ruta, default):
     if not os.path.exists(ruta):
         return default
+
     with open(ruta, "r", encoding="utf-8") as f:
         return json.load(f)
 
@@ -46,20 +49,26 @@ def home():
 
 
 # =========================
-# LOGIN (MONGO REAL)
+# LOGIN (MONGO)
 # =========================
 @app.route("/login", methods=["POST"])
 def login():
     email = request.form.get("email")
     password = request.form.get("password")
 
-    user = usuarios_db.find_one({"email": email, "password": password})
+    user = usuarios_db.find_one({
+        "email": email,
+        "password": password
+    })
 
     if user:
         session["user"] = email
         return redirect(url_for("dashboard"))
 
-    return render_template("index.html", error="Credenciales incorrectas")
+    return render_template(
+        "index.html",
+        error="Credenciales incorrectas"
+    )
 
 
 # =========================
@@ -72,14 +81,14 @@ def logout():
 
 
 # =========================
-# DASHBOARD (PROTEGIDO)
+# DASHBOARD
 # =========================
 @app.route("/dashboard")
 def dashboard():
-    if "user" not in session:
-        return redirect(url_for("home"))
-
-    return render_template("dashboard.html", user=session["user"])
+    return render_template(
+        "dashboard.html",
+        user=session.get("user", "Usuario")
+    )
 
 
 # =========================
@@ -87,13 +96,18 @@ def dashboard():
 # =========================
 @app.route("/crearusuario", methods=["GET", "POST"])
 def crearusuario():
+
     if request.method == "POST":
+
         nombre = request.form["nombre"]
         email = request.form["email"]
         password = request.form["password"]
 
         if usuarios_db.find_one({"email": email}):
-            return render_template("crearusuario.html", error="❌ El correo ya está registrado")
+            return render_template(
+                "crearusuario.html",
+                error="❌ El correo ya está registrado"
+            )
 
         usuarios_db.insert_one({
             "nombre": nombre,
@@ -101,13 +115,144 @@ def crearusuario():
             "password": password
         })
 
-        return render_template("crearusuario.html", success="✔ Usuario creado correctamente")
+        return render_template(
+            "crearusuario.html",
+            success="✔ Usuario creado correctamente"
+        )
 
     return render_template("crearusuario.html")
 
 
 # =========================
-# REGISTROS (JSON + NLP)
+# INTERPRETACIÓN DE MOVIMIENTOS (PLN)
+# =========================
+@app.route("/api/interpretar", methods=["POST"])
+def interpretar():
+
+    try:
+
+        # 1. Recibir texto del frontend
+        datos = request.get_json(silent=True) or {}
+        texto_original = datos.get("texto", "").strip()
+
+        if not texto_original:
+            return jsonify({
+                "error": "Debes escribir una descripción del movimiento."
+            }), 400
+
+        # 2. Normalizar texto
+        texto = texto_original.lower()
+
+        # 3. Cargar palabras clave
+        palabras = cargar_json(RUTA_PALABRAS, {
+            "ingreso": [],
+            "gasto": []
+        })
+
+        # 4. Identificar tipo de movimiento
+        coincidencias_ingreso = [
+            palabra for palabra in palabras.get("ingreso", [])
+            if re.search(
+                r"(?<!\w)" + re.escape(palabra.lower()) + r"(?!\w)",
+                texto
+            )
+        ]
+
+        coincidencias_gasto = [
+            palabra for palabra in palabras.get("gasto", [])
+            if re.search(
+                r"(?<!\w)" + re.escape(palabra.lower()) + r"(?!\w)",
+                texto
+            )
+        ]
+
+        tipo = None
+
+        if coincidencias_ingreso and not coincidencias_gasto:
+            tipo = "ingreso"
+
+        elif coincidencias_gasto and not coincidencias_ingreso:
+            tipo = "gasto"
+
+        # 5. Identificar categoría
+        categorias = cargar_json(RUTA_CATEGORIAS, {})
+        categoria_detectada = None
+
+        if tipo:
+
+            diccionario_tipo = categorias.get(tipo, {})
+
+            for nombre_categoria, palabras_clave in diccionario_tipo.items():
+
+                for palabra in palabras_clave:
+
+                    patron_categoria = (
+                        r"(?<!\w)" +
+                        re.escape(palabra.lower()) +
+                        r"(?!\w)"
+                    )
+
+                    if re.search(patron_categoria, texto):
+                        categoria_detectada = nombre_categoria
+                        break
+
+                if categoria_detectada:
+                    break
+
+        # 6. Detectar montos
+        patron_monto = r"\$?\s*\d+(?:[.,]\d{3})*(?:[.,]\d{1,2})?"
+        coincidencias_montos = re.findall(patron_monto, texto)
+
+        monto = None
+
+        if coincidencias_montos:
+
+            valor = coincidencias_montos[0]
+            valor = valor.replace("$", "").replace(" ", "")
+
+            if "," in valor and "." in valor:
+
+                if valor.rfind(",") > valor.rfind("."):
+                    valor = valor.replace(".", "").replace(",", ".")
+                else:
+                    valor = valor.replace(",", "")
+
+            elif "," in valor or "." in valor:
+
+                separador = "," if "," in valor else "."
+                partes = valor.split(separador)
+
+                if len(partes[-1]) == 3:
+                    valor = valor.replace(separador, "")
+                else:
+                    valor = valor.replace(separador, ".")
+
+            monto = float(valor)
+
+        # 7. Devolver interpretación sin guardar
+        return jsonify({
+            "texto_original": texto_original,
+            "tipo": tipo,
+            "monto": monto,
+            "categoria": categoria_detectada,
+            "requiere_confirmacion": True,
+            "coincidencias": {
+                "ingreso": coincidencias_ingreso,
+                "gasto": coincidencias_gasto
+            }
+        }), 200
+
+    except Exception as error:
+
+        print("Error al interpretar movimiento:", str(error))
+
+        return jsonify({
+            "error": "No fue posible interpretar el movimiento."
+        }), 500
+
+
+# =========================
+# REGISTROS (RUTA LEGACY)
 # =========================
 @app.route("/registros", methods=["POST", "GET"])
 def registros():
@@ -119,27 +264,31 @@ def registros():
     categoria = None
     montos_detectados = []
 
-    # detectar montos
-    import re
+    # Detectar montos
     patron = r"\$?\d+"
     montos = re.findall(patron, texto)
 
     for m in montos:
+
         limpio = m.replace("$", "")
+
         if limpio.isdigit():
             montos_detectados.append(int(limpio))
 
-    # detectar categoría (MUY SIMPLE)
+    # Detectar tipo de movimiento
     if "compre" in texto or "gaste" in texto:
         categoria = "gasto"
+
     elif "recibi" in texto or "vend" in texto:
         categoria = "ingreso"
 
     print("📌 categoria:", categoria)
     print("💰 montos:", montos_detectados)
 
-    # 🔥 GUARDA EN MONGO SIN CONDICIÓN (PRUEBA)
+    # Guardado antiguo en MongoDB.
+    # Se conserva para no eliminar la funcionalidad anterior.
     if montos_detectados:
+
         db.transacciones.insert_one({
             "email": session.get("user", "anon"),
             "tipo": categoria or "desconocido",
@@ -150,42 +299,34 @@ def registros():
         print("✅ GUARDADO EN MONGO")
 
     return render_template("registros.html", mensaje="OK")
+
+
 # =========================
 # REPORTES
 # =========================
 @app.route("/reportes")
 def reportes():
-    if "user" not in session:
-        return redirect(url_for("home"))
 
-    email = session["user"]
+    # Flask solamente carga la página.
+    # reportes.js consulta los movimientos mediante Node.js
+    # y utiliza el token JWT guardado en sessionStorage.
 
-    movimientos = list(db.transacciones.find({"email": email}))
+    return render_template("reportes.html")
 
-    ingresos = sum(m["monto"] for m in movimientos if m["tipo"] == "ingreso")
-    gastos = sum(m["monto"] for m in movimientos if m["tipo"] == "gasto")
 
-    balance = ingresos - gastos
-
-    graf_data = {
-        "labels": ["Ingresos", "Gastos"],
-        "values": [ingresos, gastos]
-    }
-
-    reporte = {
-        "ingresos": ingresos,
-        "gastos": gastos,
-        "balance": balance,
-        "analisis": "OK"
-    }
-
-    return render_template("reportes.html",
-    reporte=reporte,
-    graf_data=graf_data)
-
+# =========================
+# CONFIGURACIÓN
+# =========================
+@app.route("/configuracion")
+def configuracion():
+    return render_template("configuracion.html")
+# =========================
+# DEMO
+# =========================
 @app.route("/demo")
 def demo():
     return render_template("demo.html")
+
 
 # =========================
 # MAIN
